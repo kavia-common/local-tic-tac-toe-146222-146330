@@ -1,8 +1,9 @@
 {
-  "name": "vue-kavia",
-  "version": "0.0.0",
+  "name": "tic-tac-toe-ocean-professional",
+  "version": "1.0.0",
   "private": true,
   "type": "module",
+  "description": "A modern, minimalist Tic Tac Toe built with Vue 3 and Vite using the Ocean Professional theme.",
   "scripts": {
     "dev": "vite dev",
     "build": "run-p type-check \"build-only {@}\" --",
@@ -14,7 +15,6 @@
     "format": "prettier --write src/"
   },
   "dependencies": {
-    "pinia": "3.0.1",
     "vue": "3.5.13",
     "vue-router": "4.5.0"
   },
