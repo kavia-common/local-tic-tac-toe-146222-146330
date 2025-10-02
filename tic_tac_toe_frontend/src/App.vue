@@ -65,10 +65,17 @@ function evaluateGame(): void {
 }
 
 // Derived UI status message
+const iconFor = (p: Player): string => {
+  // Map players to chess icons: X -> Knight, O -> Queen
+  if (p === 'X') return '♞'
+  if (p === 'O') return '♛'
+  return ''
+}
+
 const statusMessage = computed<string>(() => {
-  if (winner.value) return `Winner: ${winner.value}`
+  if (winner.value) return `Winner: ${iconFor(winner.value)}`
   if (isDraw.value) return 'Draw!'
-  return `Turn: ${currentPlayer.value}`
+  return `Turn: ${iconFor(currentPlayer.value)}`
 })
 </script>
 
@@ -105,7 +112,12 @@ const statusMessage = computed<string>(() => {
           :disabled="!!winner || !!cell"
           @click="handleCellClick(i)"
         >
-          <span class="mark" :data-mark="cell">{{ cell }}</span>
+          <!-- Render chess icons for X (knight) and O (queen) -->
+          <span class="mark" :data-mark="cell">
+            <template v-if="cell === 'X'">♞</template>
+            <template v-else-if="cell === 'O'">♛</template>
+            <template v-else></template>
+          </span>
         </button>
       </section>
 
@@ -287,16 +299,26 @@ const statusMessage = computed<string>(() => {
 }
 
 .mark {
-  font-size: 44px;
-  font-weight: 800;
-  letter-spacing: 1px;
+  /* Larger base size for better chess icon readability */
+  font-size: 48px;
+  line-height: 1;
+  letter-spacing: 0.5px;
   color: var(--text);
   transform: translateZ(0);
   transition: color 160ms ease, transform 160ms ease, text-shadow 160ms ease, opacity 160ms ease;
   text-shadow: 0 1px 0 rgba(17,24,39,0.04);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
 }
 
-/* Accent colors for X and O */
+/* Make sure icons don't shift baseline */
+.mark::before,
+.mark::after {
+  vertical-align: middle;
+}
+
+/* Accent colors for X and O (knight and queen) */
 .cell.x .mark {
   color: var(--primary);
   text-shadow: 0 6px 18px rgba(37, 99, 235, 0.25);
@@ -304,6 +326,13 @@ const statusMessage = computed<string>(() => {
 .cell.o .mark {
   color: var(--secondary);
   text-shadow: 0 6px 18px rgba(245, 158, 11, 0.25);
+}
+
+/* Slightly larger on wider screens for clarity */
+@media (min-width: 640px) {
+  .mark {
+    font-size: 56px;
+  }
 }
 
 /* Actions */
